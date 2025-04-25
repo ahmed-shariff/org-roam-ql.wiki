@@ -1,7 +1,6 @@
 Welcome to the org-roam-ql wiki! Recording a few predicates/expansion functions that can be used.
 
 # Ripgrep search content
-
 ```emacs-lisp
   (defun ripgrep (pattern directory type)
     (-non-nil
@@ -28,10 +27,10 @@ Welcome to the org-roam-ql wiki! Recording a few predicates/expansion functions 
                                 pattern
                                 directory)
                   (buffer-string)))))))
+```
 
-
-
-
+The expansion function
+```
   (org-roam-ql-defexpansion 'regexp-rg
                             "Regex on all org files."
                             (lambda (regexp)
