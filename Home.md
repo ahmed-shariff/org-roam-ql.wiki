@@ -52,6 +52,7 @@ The expansion function
 For example, with `org-roam-node-find`, one could use org-roam-ql to narrow down the nodes showing up with the following:
 
 ![image](https://github.com/user-attachments/assets/ab0aba37-813a-4d86-b8e3-e0d727885034)
+![c9cb6e369cb17749258030260c969a5a2910947d](https://github.com/user-attachments/assets/2446b2be-5e26-4aaa-b39f-a6db44cd37c9)
 
 To provide context:
 - I have an org-roam-ql saved-query (`fam` - in the image above) which allows me to quickly filter with queries I use often.
@@ -163,9 +164,7 @@ The consult-org-roam-ql function:
           :sort nil ;; TODO
           :require-match require-match
           :async-wrap nil
-          :state (amsha/consult-org-roam--node-preview
-                  (lambda (node)
-                    (not (string-match "research_papers" (org-roam-node-file node)))))
+          :state 'consult-org-roam--node-preview
           :history 'consult-org-roam-ql--history
           ;; Taken from consult-org-roam
           ;; Uses the DEFAULT argument of alist-get to return input in case the input is not found as key.
@@ -176,6 +175,6 @@ The consult-org-roam-ql function:
   (advice-add #'consult-org-roam-node-read :override #'consult-org-roam-ql))
 ```
 
-Note that the above also uses `consult-org-roam--node-preview` from [consult-org-roam](https://github.com/jgru/consult-org-roam) to preview state. You can have the `:state` in `consult--read` if you don't want previews.
+Note that the above also uses `consult-org-roam--node-preview` from [consult-org-roam](https://github.com/jgru/consult-org-roam) to preview state. You set the `:state` to nil in `consult--read` if you don't want previews.
 
 Originally posted in: [https://org-roam.discourse.group](https://org-roam.discourse.group/t/using-org-roam-ql-with-consult-for-filtering-nodes/3681)
